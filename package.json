@@ -1,0 +1,33 @@
+{
+  "name": "cw-deploy-mfa",
+  "version": "0.0.1",
+  "description": "This project provides multi factor authentication to all of Coding Works app's deployment.",
+  "keywords": [
+    "cw",
+    "mfa",
+    "deployments"
+  ],
+  "license": "ISC",
+  "author": "Gaurav Sahitya",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "tsc && echo Build was successful 🚀🚀🚀🚀",
+    "start": "node build/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.0",
+    "pg": "^8.23.1",
+    "sequelize": "^6.37.8",
+    "twilio": "^6.3.1",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/twilio": "^3.19.2",
+    "typescript": "^7.0.2"
+  }
+}
