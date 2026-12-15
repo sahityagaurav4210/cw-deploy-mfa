@@ -1,14 +1,14 @@
 import { redisClient } from "../../config/redis.config";
 import smsClient from "../../config/twilio.config";
 import CryptoUtils from "../../utils/crypto.utils";
-import { ISMS } from "../interfaces/sms.interface";
+import { ISMS, ISendSMSResult } from "../interfaces/sms.interface";
 
 class SMSService implements ISMS {
   public async sendSMS(
     toPhoneNo: string,
     fromPhoneNo: string,
     message: string,
-  ): Promise<Record<string, any>> {
+  ): Promise<ISendSMSResult> {
     const response = await smsClient.messages.create({
       to: toPhoneNo,
       body: message,

@@ -24,3 +24,7 @@ export enum AppEnvironments {
   STAGING = "staging",
   PRODUCTION = "production",
 }
+
+export enum AppConstants {
+  API_BASE_VERSION = "v1",
+}

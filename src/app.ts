@@ -4,6 +4,8 @@ import { logger } from "./config/logger.config";
 import { globalAppErrorHandler } from "./middlewares/error.middlewares";
 import { requestIdMiddleware } from "./middlewares/app.middlewares";
 import { sequelize } from "./config/database.config";
+import { globalDatabaseExceptionHandler } from "./middlewares/exceptions/database.exception.middlewares";
+import { AppConstants } from "./app/constants";
 
 export async function bootstrap(): Promise<Application> {
   const PORT = Number.parseInt(process.env.PORT || "2323", 10);
@@ -17,7 +19,9 @@ export async function bootstrap(): Promise<Application> {
   app.set("trust proxy", true);
 
   app.use(requestIdMiddleware);
-  app.use("/api/v1", appRoutes);
+  app.use(`/api/${AppConstants.API_BASE_VERSION}`, appRoutes);
+
+  app.use(globalDatabaseExceptionHandler);
   app.use(globalAppErrorHandler);
 
   await sequelize.authenticate();

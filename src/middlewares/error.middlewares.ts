@@ -6,7 +6,7 @@ export const globalAppErrorHandler = (
   err: Error,
   req: Request,
   res: Response,
-  next: NextFunction,
+  _next: NextFunction,
 ) => {
   const requestId = req.headers["x-request-id"] || "N/A";
   logger.error(

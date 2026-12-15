@@ -12,7 +12,11 @@
   "main": "build/index.js",
   "scripts": {
     "build": "tsc && echo Build was successful 🚀🚀🚀🚀",
-    "start": "node build/index.js"
+    "start": "node build/index.js",
+    "lint": "eslint \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "deploy:linux": "pwsh scripts/linux/deploy.ps1",
+    "deploy:win": "powershell -ExecutionPolicy Bypass -File .\\scripts\\windows\\deploy.ps1"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
@@ -28,6 +32,9 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "@types/twilio": "^3.19.2",
-    "typescript": "^7.0.2"
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^8.57.1",
+    "typescript": "^6.0.3"
   }
 }

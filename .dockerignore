@@ -1,0 +1,8 @@
+build/
+.vscode/
+logs/
+node_modules/
+scripts/
+.env
+credentials.json
+secrets.json
