@@ -3,7 +3,7 @@ FROM node:24-alpine
 WORKDIR /apps
 RUN chown node:node /apps
 
-COPY --chown=node:node package-*.json .
+COPY --chown=node:node package*.json .
 COPY --chown=node:node tsconfig.json .
 COPY --chown=node:node src ./src
 
